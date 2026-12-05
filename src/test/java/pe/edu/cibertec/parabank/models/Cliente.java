@@ -19,4 +19,10 @@ public record Cliente(String nombre, String apellido, String direccion, String c
         clave = requireNonNullElse(clave, "");
         confirmacion = requireNonNullElse(confirmacion, "");
     }
+
+    /** Devuelve una copia del cliente con otro nombre de usuario. */
+    public Cliente conUsuario(String nuevoUsuario) {
+        return new Cliente(nombre, apellido, direccion, ciudad, estado, codigoPostal, telefono, ssn,
+                nuevoUsuario, clave, confirmacion);
+    }
 }
